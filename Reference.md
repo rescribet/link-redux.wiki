@@ -62,6 +62,7 @@ NS.rdf.type
 # Accessing the store
 Retrieve the store in your component;
 ### Hooks
+#### useLRS
 ```jsx
 const MyComponent = () => {
   const lrs = useLRS()
