@@ -61,7 +61,7 @@ NS.rdf.type
 
 # Accessing the store
 Retrieve the store in your component;
-### Hooks 
+### Hooks
 ```jsx
 const MyComponent = () => {
   const lrs = useLRS()
@@ -76,7 +76,7 @@ const MyComponent = (props) => {
 const EnhancedComponent = withLRS(MyComponent)
 ```
 
-# Retrieving and querying data
+# Retrieving server data
 ### Declarative
 Mounting a `LinkedResourceContainer` will retrieve the resource passed as `subject` when it's not in the store yet.
 
@@ -95,6 +95,25 @@ Use `queueEntity` to let the store know it should be fetched in the near future.
 ```javascript
 lrs.queueEnitity(NS.app('person/5'))
 ```
+# Querying data
+### Hooks
+Not available at the time of writing
+
+### HOC
+```javascript
+const MyComponent = (props) => {
+  return (
+    <div>
+      <h1>{props.name.value}</h1>
+      <p>{props.description.value}</p>
+    </div>
+  )
+}
+
+const EnhancedComponent = link([NS.schema.name, NS.schema.description])(MyComponent)
+```
+
+### Store
 #### [LRS.tryEntity](https://fletcher91.github.io/link-lib/classes/linkedrenderstore.html#tryentity)
 Use `tryEntity` to retrieve actual data from the store. An empty array is returned when no data was found.
 
