@@ -68,6 +68,7 @@ const MyComponent = () => {
 }
 ```
 ### HOC
+#### [withLRS](https://fletcher91.github.io/link-redux/globals.html#withlrs)
 ```jsx
 const MyComponent = (props) => {
   const lrs = props.lrs
@@ -100,6 +101,7 @@ lrs.queueEnitity(NS.app('person/5'))
 Not available at the time of writing
 
 ### HOC
+#### [link](https://fletcher91.github.io/link-redux/globals.html#link)
 ```javascript
 const MyComponent = (props) => {
   return (
