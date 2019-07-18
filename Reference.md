@@ -62,7 +62,7 @@ NS.rdf.type
 # Accessing the store
 Retrieve the store in your component;
 ### Hooks
-#### useLRS
+#### [useLRS](https://fletcher91.github.io/link-redux/globals.html#uselrs)
 ```jsx
 const MyComponent = () => {
   const lrs = useLRS()
