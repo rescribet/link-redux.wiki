@@ -18,7 +18,7 @@ const Component = ({
 }
 
 Component.mapDataToProps = {
-  name: string(NS.schema.name),
+  name: str(NS.schema.name),
   // The raw interface the other helper functions boil down to
   customProp: {
     transform: (i) => i,
