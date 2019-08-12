@@ -32,8 +32,11 @@ Component.mapDataToProps = {
   someNestedContainer: arr({
     label: NS.ex('somePropWithRDFSRangeRDFContainer')
   }),
+  // Like LRS.dig for finding values at the end of the path
   someDeeplyNestedProperty: dig(collectionMembers),
+  // Like LRS.findSubject for finding subjects at the end of the path matching a value
   deeplyNestedWhereMatches: findSubject(collectionMembers, NS.ex('state/open')),
+  // Nesting link components for advanced querying
   person: link(NS.schema.author, {
     name: NS.schema.name,
     country: link(NS.schema.nationality, {
