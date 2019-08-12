@@ -9,12 +9,14 @@ const Component = ({
   someNestedContainer,
   someDeeplyNestedProperty,
   deeplyNestedWhereMatches,
+  person,
 }) => {
   console.log(somePropName);                 // 'name value'
   console.log(customProp);                   // [Statement(NamedNode(s), p, o, g), ...]
   console.log(someNestedContainer);          // [NamedNode('seq 1'), NamedNode('seq 2')]
   console.log(someDeeplyNestedProperty);     // [NamedNode('closed member'), NamedNode('open member'), ...]
   console.log(deeplyNestedWhereMatches);     // [NamedNode('open member'), ...]
+  console.log(person)                        // { name: new Literal('Bob'), country: { subject: NN(<atlantis>), flag: NN(<flag.jpeg>) } } 
 }
 
 Component.mapDataToProps = {
@@ -32,5 +34,12 @@ Component.mapDataToProps = {
   }),
   someDeeplyNestedProperty: dig(collectionMembers),
   deeplyNestedWhereMatches: findSubject(collectionMembers, NS.ex('state/open')),
+  person: link(NS.schema.author, {
+    name: NS.schema.name,
+    country: link(NS.schema.nationality, {
+        subject,
+        flag: NS.schema.logo
+    })
+  })
 }
 ```
