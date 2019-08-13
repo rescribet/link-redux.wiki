@@ -44,3 +44,15 @@ Component.mapDataToProps = {
   })
 }
 ```
+
+Arr
+```
+Component.mapDataToProps = {
+  // arr can resolve native rdf container types (rdf:Bag/Seq, rdf:List)
+  someNestedContainer: arr(NS.ex('somePropWithRDFSRangeRDFContainer')),
+  arr2: arr({
+    label: NS.schema.comments,
+    sort: (a, b) => Number(a.value) - Number(b.value),
+  })
+}
+```
