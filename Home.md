@@ -174,7 +174,14 @@ CommentsRenderer.renderOpts = {
 ```
 
 # Rendering data types
+Most programming languages have certain built-in datatypes (e.g. string, bool, char, byte, longlong, etc), RDF has some built-in types as well (many [from xsd](https://www.w3.org/2011/rdf-wg/wiki/XSD_Datatypes) such as string, boolean, or dateTime and from RDFS [langstring](https://www.w3.org/TR/rdf-schema/#ch_langstring)), but it isn't limited to those types. Datatypes are just RDF resources and make sense to use for most quantities (e.g. expressing money like dollars, distance like centimetre, or volume like gallons) but also for more complex types (e.g. markdown formatted strings, [DNA codon](https://en.wikipedia.org/wiki/Genetic_code)).
 
+When the `Property` component terminates at a value (no view could be found), then it defaults to rendering the plain value. This works fine for (lang)strings, but when a datatype needs more formatting to be valuable to the user, a renderer for a class of data types can be registered.
+```jsx
+const DollarRenderer ({ linkedProp }) => <span>${Number(linkedProp.value)}</span>
+DollarRenderer.type = NS.rdfs.Literal
+DollarRenderer.property = NS.dbdt("usDollar")
+```
 
 # Actions, middleware and state changes
 
