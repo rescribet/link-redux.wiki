@@ -103,7 +103,7 @@ Not available at the time of writing
 
 ### HOC
 #### [link](https://fletcher91.github.io/link-redux/globals.html#link)
-```javascript
+```jsx
 const MyComponent = (props) => {
   return (
     <div>
@@ -125,10 +125,53 @@ const data = lrs.tryEntity(NS.app('person/5'))
 ```
 
 # Rendering resources
+### Declarative
+When mounting a `LinkedResourceContainer`, the resource will be fetched and if an accompanying view can be found that will be rendered.
+```jsx
+<LinkedResourceContainer subject={resource} />
+```
 
+You can pass a view implementation as a child when you only need to fetch the resource.
+```jsx
+<LinkedResourceContainer subject={resource}>
+  <Property label={NS.schema.name} />
+</LinkedResourceContainer>
+```
 
 # Rendering properties
+### Declarative
+Mounting the Property component will render the best fitting view if present.
+```jsx
+<Property label={NS.schema.name} />
+```
 
+If the property is another resource and no view can be found, a `LinkedResourceContainer` will be mounted automatically rendering the containing resource. If it's a value (e.g. string, number, dollars, centimetres) and no view can be found the plain value will be displayed.
+```jsx
+<Property label={NS.schema.name} /> // Will render e.g. 'Bob'
+<Property label={NS.schema.author} /> // Will render the author mentioned in the property
+```
+
+Rendering the associated resource of a property is a good default in almost any case, but rendering a value as-is might not. See the [rendering data types](#rendering-data-types) section for more info on how to customize the rendering behaviour.
+
+Even if a resource has a property multiple times, it will render only one view by default. If you want to render the view multiple times, pass a custom `limit`.
+```jsx
+// Will render the alternate name property at most 10 times
+<Property label={NS.schema.alternateName} limit={10} />
+```
+
+Using limit will render the entire view multiple times. If you need more than one value for a single view, you can request that in your view.
+```jsx
+const CommentsRenderer = ({ linkedProp }) => (
+  <React.Fragment>
+    {linkedProp.map((name) => <p>{name.value}</p>)}
+  </React.Fragment>
+);
+CommentsRenderer.property = NS.schema.Person
+CommentsRenderer.property = NS.schema.alternateName
+CommentsRenderer.renderOpts = {
+  limit: 10,
+}
+```
 
 # Rendering data types
 
