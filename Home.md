@@ -178,9 +178,9 @@ Most programming languages have certain built-in datatypes (e.g. string, bool, c
 
 When the `Property` component terminates at a value (no view could be found), then it defaults to rendering the plain value. This works fine for (lang)strings, but when a datatype needs more formatting to be valuable to the user, a renderer for a class of data types can be registered.
 ```jsx
-const DollarRenderer ({ linkedProp }) => <span>${Number(linkedProp.value)}</span>
+const DollarRenderer ({ linkedProp }) => <span>${Number(linkedProp.value).toFixed(2)}</span>
 DollarRenderer.type = NS.rdfs.Literal
-DollarRenderer.property = NS.dbdt("usDollar")
+DollarRenderer.property = new NamedNode("http://dbpedia.org/datatype/usDollar")
 ```
 
 # Actions, middleware and state changes
