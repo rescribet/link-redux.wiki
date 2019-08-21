@@ -182,7 +182,7 @@ const DollarRenderer ({ linkedProp }) => (
   <span>
     ${Number(linkedProp.value).toFixed(2)}
   </span>
-) // E.g. $2.50
+) // E.g. "2.5" => "$2.50"
 DollarRenderer.type = NS.rdfs.Literal
 DollarRenderer.property = new NamedNode("http://dbpedia.org/datatype/usDollar")
 ```
