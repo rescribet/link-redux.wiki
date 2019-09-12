@@ -249,3 +249,8 @@ lrs.addOntologySchematics([
  ])
 ```
 The primary reason why these are separate is to prevent changing application behaviour when just browsing resources, possibly breaking the application when a server sends bad data.
+
+# Devtools
+It is strongly advised to use the [experimental react devtools](https://react-devtools-experimental.now.sh/) for [chrome](https://react-devtools-experimental-chrome.now.sh/) or [firefox](https://react-devtools-experimental-firefox.now.sh/) which has support for React hooks and other newer features (yes, the stable version doesn't have that yet at the time of writing...).
+
+We also have some devtools internally which are planned to be published to npm, hit us up for them in the mean time.
