@@ -1,5 +1,18 @@
+# Reference
+Welcome to the link(-redux) reference, this document should provide an overview of how to achieve most common tasks while developing your application.
 
-[Demo TODO application](http://github.com/fletcher91/link-redux-todo)
+## Code examples
+* [Link SOLID boilerplate](https://github.com/ontola/link-solid-boilerplate)
+* [TODO application](http://github.com/fletcher91/link-redux-todo)
+* [Interactive Minesweeper game](https://github.com/fletcher91/link-minesweeper)
+* [Full browser](https://github.com/ontola/mash)
+
+## Further reference
+* [Application building overview](https://github.com/fletcher91/link-redux#architecture)
+* [Hypermedia API](https://github.com/fletcher91/link-lib/wiki/Hypermedia-API)
+* [Linked-delta spec](https://github.com/ontola/linked-delta)
+
+# Introduction
 
 Link provides the functionality to build a fully-featured linked-data browser, it's also possible to just mix-and-match the functionality you need for your specific application.
 
