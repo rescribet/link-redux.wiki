@@ -38,7 +38,7 @@ Use `NS.app('my/path')` for all app-related things and when you're not sure. It 
 // The `app` namespace is relative, it uses window.location.origin (the current location)
 NS.app('fletcher91/link-lib') // https://github.com/fletcher91/link-lib
 ```
-A lot of popular namespaces are preconfigured ([see the list](https://github.com/fletcher91/link-lib/blob/master/src/utilities/constants.ts#L388)) 
+A lot of popular namespaces are preconfigured ([see the list](https://github.com/fletcher91/link-lib/blob/master/src/utilities/constants.ts#L388))
 ```javascript
 NS.foaf('name')
 NS.owl('sameAs')
@@ -124,6 +124,19 @@ Use `tryEntity` to retrieve actual data from the store. An empty array is return
 const data = lrs.tryEntity(NS.app('person/5'))
 ```
 
+# Retrieving contextual information
+### Hooks
+#### [useLinkRenderContext](https://fletcher91.github.io/link-redux/globals.html#uselinkrendercontext)
+```jsx
+const Comp () => {
+    const { subject, topology } = useLinkRenderContext()
+
+    return (
+        <p>Current subject: {subject.value} in topology {topology.value}</p>
+    )
+}
+```
+
 # Rendering resources
 ### Declarative
 When mounting a `LinkedResourceContainer`, the resource will be fetched and if an accompanying view can be found that will be rendered.
@@ -147,8 +160,32 @@ Mounting the Property component will render the best fitting view if present.
 
 If the property is another resource and no view can be found, a `LinkedResourceContainer` will be mounted automatically rendering the containing resource. If it's a value (e.g. string, number, dollars, centimetres) and no view can be found the plain value will be displayed.
 ```jsx
-<Property label={NS.schema.name} /> // Will render e.g. 'Bob'
+<Property label={NS.schema.name} /> // Will render e.g. "Bob's great adventure"
 <Property label={NS.schema.author} /> // Will render the author mentioned in the property
+```
+
+In the example above, the author is a direct association on the surrounding resource. But oftentimes such associations are one-apart. When passing children to `Property` it will render those, but if the property is an association it will set that context first. This can be made use of to quickly render nested associations.
+```jsx
+<Property label={NS.schema.name} /> // Will render the name of the book
+<Property label={NS.schema.author}> // Will render its children if no property renderer for schema:author can be found
+    <Property label={NS.schema.name} /> // Will render the name of the author
+    <Property label={NS.schema.name}>
+    </Property>
+</Property>
+```
+
+If you need a (child resource) property within the context of the current view, you can use a render function to receive it without handing off control to a child component.
+```jsx
+<Property label={NS.app.comments}> // Some ActivityStreams Collection
+    <Type /> // Will render view of the current subject, as if no children were passed here
+    <Property label={NS.as.totalItems}>
+        // The render function will recieve an array of all values for the given predicate
+        // We only use the first one here
+        {([count]) => {
+            <Link text={`Show all ${count.value} items`} />
+        }}
+    </Property>
+</Property>
 ```
 
 Rendering the associated resource of a property is a good default in almost any case, but rendering a value as-is might not. See the [rendering data types](#rendering-data-types) section for more info on how to customize the rendering behaviour.
@@ -178,7 +215,7 @@ Most programming languages have certain built-in datatypes (e.g. string, bool, c
 
 When the `Property` component terminates at a value (no view could be found), then it defaults to rendering the plain value. This works fine for (lang)strings, but when a datatype needs more formatting to be valuable to the user, a renderer for a class of data types can be registered.
 ```jsx
-const DollarRenderer ({ linkedProp }) => (
+const DollarRenderer = ({ linkedProp }) => (
   <span>
     ${Number(linkedProp.value).toFixed(2)}
   </span>
@@ -188,7 +225,14 @@ DollarRenderer.property = new NamedNode("http://dbpedia.org/datatype/usDollar")
 ```
 
 # Actions, middleware and state changes
-
+TODO
 
 # Inheritance and reasoning
-
+## Adding ontological data for view determination
+If an ontology is loaded like any other resource it can be rendered, but it will not have any effect on how the engines view determination. If you want to add that information you have to use [`addOntologySchematics` on the LinkedRenderStore](https://fletcher91.github.io/link-lib/classes/linkedrenderstore.html#addontologyschematics). The statements added with `addOntologySchematics` will also be added to the main data store so they can be used by the views.
+```jsx
+lrs.addOntologySchematics([
+    new Statement(s, p, o,g )
+ ])
+```
+The primary reason why these are separate is to prevent changing application behaviour when just browsing resources, possibly breaking the application when a server sends bad data.
