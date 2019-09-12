@@ -12,6 +12,21 @@ Welcome to the link(-redux) reference, this document should provide an overview 
 * [Hypermedia API](https://github.com/fletcher91/link-lib/wiki/Hypermedia-API)
 * [Linked-delta spec](https://github.com/ontola/linked-delta)
 
+# TOC
+1. [Introduction](https://github.com/fletcher91/link-redux/wiki#introduction)
+1. [Preparations](https://github.com/fletcher91/link-redux/wiki#preparations)
+1. [IRI's](https://github.com/fletcher91/link-redux/wiki#iris)
+1. [Accessing the store](https://github.com/fletcher91/link-redux/wiki#accessing-the-store)
+1. [Retrieving server data](https://github.com/fletcher91/link-redux/wiki#retrieving-server-data)
+1. [Querying local data](https://github.com/fletcher91/link-redux/wiki#querying-local-data)
+1. [Retrieving contextual information](https://github.com/fletcher91/link-redux/wiki#retrieving-contextual-information)
+1. [Rendering resources](https://github.com/fletcher91/link-redux/wiki#rendering-resources)
+1. [Rendering properties](https://github.com/fletcher91/link-redux/wiki#rendering-properties)
+1. [Rendering data types](https://github.com/fletcher91/link-redux/wiki#rendering-data-types)
+1. [Actions, middleware and state changes](https://github.com/fletcher91/link-redux/wiki#actions-middleware-and-state-changes)
+1. [Inheritance and reasoning](https://github.com/fletcher91/link-redux/wiki#inheritance-and-reasoning)
+1. [Devtools](https://github.com/fletcher91/link-redux/wiki#devtools)
+
 # Introduction
 
 Link provides the functionality to build a fully-featured linked-data browser, it's also possible to just mix-and-match the functionality you need for your specific application.
@@ -110,7 +125,7 @@ Use `queueEntity` to let the store know it should be fetched in the near future.
 ```javascript
 lrs.queueEnitity(NS.app('person/5'))
 ```
-# Querying data
+# Querying local data
 ### Hooks
 Not available at the time of writing
 
@@ -126,8 +141,26 @@ const MyComponent = (props) => {
   )
 }
 
-const EnhancedComponent = link([NS.schema.name, NS.schema.description])(MyComponent)
+const EnhancedComponent = link({
+  name: NS.schema.name, 
+  description: NS.schema.description,
+})(MyComponent)
 ```
+
+#### mapDataToProps
+
+If you pass your component to `register`, you can skip the `link` HOC and use the `mapDataToProps` static property, which does the call for you.
+
+```jsx
+const Comp = ({ name }) => (
+  <div>{name.value}</div>
+)
+Comp.type = NS.schema.Thing
+Comp.mapDataToProps = {
+  name: NS.schema.name,
+}
+export default register(Comp)
+``` 
 
 ### Store
 #### [LRS.tryEntity](https://fletcher91.github.io/link-lib/classes/linkedrenderstore.html#tryentity)
