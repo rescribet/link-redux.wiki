@@ -114,6 +114,17 @@ Mounting a `LinkedResourceContainer` will retrieve the resource passed as `subje
 <LinkedResourceContainer subject={NS.app('person/5')} />
 ```
 
+It's always possible to create a component which wraps an API;
+
+```jsx
+const RestApiPerson = ({ id }) => <LinkedResourceContainer subject={new NamedNode(`http://example.com/person/${id}`)} />
+
+// And use it in your app
+<RestApiPerson id={friends[0].id} />
+```
+
+This is especially useful for API's which don't publish their data properly, i.e. 'RESTful API's' where an IRI has to be transformed before it can be fetched (`x.com/api/v1/persons/5?type=linkedData` while the IRI is just `x.com/persons/5`).
+
 ### Store
 #### [LRS.getEntity](https://fletcher91.github.io/link-lib/classes/linkedrenderstore.html#getentity)
 The simplest method to fetch data from a server is via `getEntity`, which returns a promise which will resolve once the resource has been fetched. The promise has no value, rather your component should re-render when it finishes loading.
