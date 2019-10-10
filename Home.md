@@ -117,7 +117,11 @@ Mounting a `LinkedResourceContainer` will retrieve the resource passed as `subje
 It's always possible to create a component which wraps an API;
 
 ```jsx
-const RestApiPerson = ({ id }) => <LinkedResourceContainer subject={new NamedNode(`http://example.com/person/${id}`)} />
+const RestApiPerson = ({ id }) => (
+  <LinkedResourceContainer 
+    subject={new NamedNode(`http://example.com/person/${id}`)} 
+  />
+)
 
 // And use it in your app
 <RestApiPerson id={friends[0].id} />
