@@ -7,6 +7,14 @@ Welcome to the link(-redux) reference, this document should provide an overview 
 * [Interactive Minesweeper game](https://github.com/fletcher91/link-minesweeper)
 * [Full browser](https://github.com/ontola/mash)
 
+## Development resources
+* [link-lib](https://www.npmjs.com/package/link-lib)
+* [@ontologies/core](https://www.npmjs.com/package/@ontologies/core)
+* [@ontologies/<ontology> packages](https://www.npmjs.com/search?q=%40ontologies)
+* [Link devtools](https://www.npmjs.com/package/@ontola/link-devtools)
+* [Good client-side RDF Factory](https://www.npmjs.com/package/@ontola/memoized-factory)
+* [Link SOLID boilerplate](https://github.com/ontola/link-solid-boilerplate)
+
 ## Further reference
 * [Application building overview](https://github.com/fletcher91/link-redux#architecture)
 * [Hypermedia API](https://github.com/fletcher91/link-lib/wiki/Hypermedia-API)
@@ -31,11 +39,14 @@ Welcome to the link(-redux) reference, this document should provide an overview 
 
 Link provides the functionality to build a fully-featured linked-data browser, it's also possible to just mix-and-match the functionality you need for your specific application.
 
-Most tasks (e.g. data fetching) can be done in a number of ways, each with their own considerations. Link generally provides both imperative and declarative ways to attain the desired result. The imperative tools usually provide quick and easy results with a lot of flexibility, while the declarative tools provide a stable base for scaling and adapting to a variety of data sources.
+Most tasks (e.g. data fetching) can be done in a number of ways, each with their own considerations. Link generally provides both imperative and declarative ways to attain the desired result. The imperative tools usually provide quick and easy results with a lot of flexibility, while the declarative tools provide a stable base for scaling and adapting to a variety of data sources. Use the latter if you don't know which one to use.
 
 Most applications will use both to achieve the best balance between performance, readability, scalability and maintainability.
 
 Note: Link-redux has been through a lot of changes since its inception, the name implies the use of the popular Redux framework, while this was true in the past, link-redux has dropped its dependency and provides it's own middleware which is better adopted for processing linked data.
+
+# On this documentation
+We're still actively working on improving core design, so if a feature mentioned here isn't present on your machine, try checking out the @next version of the packages (`@ontologies/core`, `link-lib`, `link-redux`, etc).
 
 # Preparations
 Use `createStore` to initialize a store to hold all data, and pass it to the `RenderStoreProvider` to provide your child components access;
@@ -52,6 +63,8 @@ ReactDOM.render(
   document.getElementById('app')
 )
 ```
+
+Pick up the [link devtools](https://www.npmjs.com/package/@ontola/link-devtools) for an easier experience as well.
 
 ## IRI's
 Linked data uses [URL's](https://simple.wikipedia.org/wiki/Uniform_Resource_Locator) for resources and properties. To make life easier, we have published several of the [most popular ontologies on npm](https://www.npmjs.com/search?q=%40ontologies) ready to be used with link. We also extract documentation for you so your editor can help you build applications.
