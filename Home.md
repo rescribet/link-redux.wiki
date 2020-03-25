@@ -54,38 +54,26 @@ ReactDOM.render(
 ```
 
 ## IRI's
-Linked data uses [URL's](https://simple.wikipedia.org/wiki/Uniform_Resource_Locator) for resources and properties. It can be tedious to write and instantiate those URL's, so the store provides a helper with [some namespaces](https://github.com/fletcher91/link-lib/blob/master/src/utilities/constants.ts#L388) for that.
+Linked data uses [URL's](https://simple.wikipedia.org/wiki/Uniform_Resource_Locator) for resources and properties. To make life easier, we have published several of the [most popular ontologies on npm](https://www.npmjs.com/search?q=%40ontologies) ready to be used with link. We also extract documentation for you so your editor can help you build applications.
 
 ```javascript
-const lrs = createStore()
-export const NS = lrs.namespaces
-```
+// Prepublished ontologies
+import schema from '@ontologies/schema';
+import rdfx from '@ontologies/rdf';
+import owl from '@ontologies/owl';
 
-Use `NS.app('my/path')` for all app-related things and when you're not sure. It is always relative to [the domain](https://developer.mozilla.org/en-US/docs/Web/API/HTMLHyperlinkElementUtils/origin) your app is viewed on (github.com in the case of this documentation).
-```javascript
-// The `app` namespace is relative, it uses window.location.origin (the current location)
-NS.app('fletcher91/link-lib') // https://github.com/fletcher91/link-lib
+console.log(schema.name) // http://schema.org/name
+console.log(rdfx.label) // http://www.w3.org/1999/02/22-rdf-syntax-ns#label
+console.log(owl.sameAs) // http://www.w3.org/2002/07/owl#sameAs
+// You can generate custom IRIs as well
+console.log(schema.ns('myLabel')) // http://schema.org/myLabel
 ```
-A lot of popular namespaces are preconfigured ([see the list](https://github.com/fletcher91/link-lib/blob/master/src/utilities/constants.ts#L388))
-```javascript
-NS.foaf('name')
-NS.owl('sameAs')
-```
+Note: the examples use the `app` ontology as a placeholder for an application-specific ontology.
 
-The following popular ontologies are available as plain objects as well;
-* [ActivityStreams 2.0](https://www.w3.org/TR/activitystreams-core/)
-* [DCTerms](http://www.dublincore.org/specifications/dublin-core/dcmi-terms/)
-* [RDF](https://www.w3.org/TR/rdf11-primer/)
-* [RDF Schema](https://www.w3.org/TR/rdf-schema/)
-* [Schema.org](https://schema.org)
-* [SHACL](https://www.w3.org/TR/shacl/)
-* [XSD](https://www.w3.org/TR/xmlschema11-1/)
+## Literals
+The second type of data in RDF is the *literal*, which allows for quick expression of (arbitrary) data without needing to assign an IRI to it.
 
-Which can be called more easily;
-```javascript
-NS.schema.name
-NS.rdf.type
-```
+Link and the `@ontologies/<ontology>` packages use a common factory ([what is a factory?](https://en.wikipedia.org/wiki/Factory_method_pattern)) to create linked data objects. This factory is provided via the [`@ontologies/core` package](https://www.npmjs.com/package/@ontologies/core/v/next), it's advised to [check its documentation](https://github.com/ontola/ontologies#ontologiescore) to learn how to create IRI's and literals for yourself.
 
 # Accessing the store
 Retrieve the store in your component;
@@ -111,7 +99,7 @@ const EnhancedComponent = withLRS(MyComponent)
 Mounting a `LinkedResourceContainer` will retrieve the resource passed as `subject` when it's not in the store yet.
 
 ```jsx
-<LinkedResourceContainer subject={NS.app('person/5')} />
+<LinkedResourceContainer subject={app.ns('person/5')} />
 ```
 
 It's always possible to create a component which wraps an API;
@@ -133,12 +121,12 @@ This is especially useful for API's which don't publish their data properly, i.e
 #### [LRS.getEntity](https://fletcher91.github.io/link-lib/classes/linkedrenderstore.html#getentity)
 The simplest method to fetch data from a server is via `getEntity`, which returns a promise which will resolve once the resource has been fetched. The promise has no value, rather your component should re-render when it finishes loading.
 ```javascript
-await lrs.getEntity(NS.app('person/5'))
+await lrs.getEntity(app.ns('person/5'))
 ```
 #### [LRS.queueEntity](https://fletcher91.github.io/link-lib/classes/linkedrenderstore.html#queueentity)
 Use `queueEntity` to let the store know it should be fetched in the near future. It is considerably more performant than `getEntity` since it doesn't create a promise and allows the store to batch data requests more efficiently.
 ```javascript
-lrs.queueEnitity(NS.app('person/5'))
+lrs.queueEnitity(app.ns('person/5'))
 ```
 # Querying local data
 ### Hooks
@@ -157,8 +145,8 @@ const MyComponent = (props) => {
 }
 
 const EnhancedComponent = link({
-  name: NS.schema.name, 
-  description: NS.schema.description,
+  name: schema.name, 
+  description: schema.description,
 })(MyComponent)
 ```
 
@@ -170,9 +158,9 @@ If you pass your component to `register`, you can skip the `link` HOC and use th
 const Comp = ({ name }) => (
   <div>{name.value}</div>
 )
-Comp.type = NS.schema.Thing
+Comp.type = schema.Thing
 Comp.mapDataToProps = {
-  name: NS.schema.name,
+  name: schema.name,
 }
 export default register(Comp)
 ``` 
@@ -182,7 +170,7 @@ export default register(Comp)
 Use `tryEntity` to retrieve actual data from the store. An empty array is returned when no data was found.
 
 ```javascript
-const data = lrs.tryEntity(NS.app('person/5'))
+const data = lrs.tryEntity(app('person/5'))
 ```
 
 # Retrieving contextual information
@@ -208,7 +196,7 @@ When mounting a `LinkedResourceContainer`, the resource will be fetched and if a
 You can pass a view implementation as a child when you only need to fetch the resource.
 ```jsx
 <LinkedResourceContainer subject={resource}>
-  <Property label={NS.schema.name} />
+  <Property label={schema.name} />
 </LinkedResourceContainer>
 ```
 
@@ -216,30 +204,30 @@ You can pass a view implementation as a child when you only need to fetch the re
 ### Declarative
 Mounting the Property component will render the best fitting view if present.
 ```jsx
-<Property label={NS.schema.name} />
+<Property label={schema.name} />
 ```
 
 If the property is another resource and no view can be found, a `LinkedResourceContainer` will be mounted automatically rendering the containing resource. If it's a value (e.g. string, number, dollars, centimetres) and no view can be found the plain value will be displayed.
 ```jsx
-<Property label={NS.schema.name} /> // Will render e.g. "Bob's great adventure"
-<Property label={NS.schema.author} /> // Will render the author mentioned in the property
+<Property label={schema.name} /> // Will render e.g. "Bob's great adventure"
+<Property label={schema.author} /> // Will render the author mentioned in the property
 ```
 
 In the example above, the author is a direct association on the surrounding resource. But oftentimes such associations are one-apart. When passing children to `Property` it will render those, but if the property is an association it will set that context first. This can be made use of to quickly render nested associations.
 ```jsx
-<Property label={NS.schema.name} /> // Will render the name of the book
-<Property label={NS.schema.author}> // Will render its children if no property renderer for schema:author can be found
-    <Property label={NS.schema.name} /> // Will render the name of the author
-    <Property label={NS.schema.name}>
+<Property label={schema.name} /> // Will render the name of the book
+<Property label={schema.author}> // Will render its children if no property renderer for schema:author can be found
+    <Property label={schema.name} /> // Will render the name of the author
+    <Property label={schema.name}>
     </Property>
 </Property>
 ```
 
 If you need a (child resource) property within the context of the current view, you can use a render function to receive it without handing off control to a child component.
 ```jsx
-<Property label={NS.app.comments}> // Some ActivityStreams Collection
+<Property label={app.comments}> // Some ActivityStreams Collection
     <Type /> // Will render view of the current subject, as if no children were passed here
-    <Property label={NS.as.totalItems}>
+    <Property label={as.totalItems}>
         // The render function will recieve an array of all values for the given predicate
         // We only use the first one here
         {([count]) => {
@@ -254,7 +242,7 @@ Rendering the associated resource of a property is a good default in almost any 
 Even if a resource has a property multiple times, it will render only one view by default. If you want to render the view multiple times, pass a custom `limit`.
 ```jsx
 // Will render the alternate name property at most 10 times
-<Property label={NS.schema.alternateName} limit={10} />
+<Property label={schema.alternateName} limit={10} />
 ```
 
 Using limit will render the entire view multiple times. If you need more than one value for a single view, you can request that in your view.
@@ -264,8 +252,8 @@ const CommentsRenderer = ({ linkedProp }) => (
     {linkedProp.map((name) => <p>{name.value}</p>)}
   </React.Fragment>
 );
-CommentsRenderer.property = NS.schema.Person
-CommentsRenderer.property = NS.schema.alternateName
+CommentsRenderer.property = schema.Person
+CommentsRenderer.property = schema.alternateName
 CommentsRenderer.renderOpts = {
   limit: 10,
 }
@@ -281,7 +269,7 @@ const DollarRenderer = ({ linkedProp }) => (
     ${Number(linkedProp.value).toFixed(2)}
   </span>
 ) // E.g. "2.5" => "$2.50"
-DollarRenderer.type = NS.rdfs.Literal
+DollarRenderer.type = rdfs.Literal
 DollarRenderer.property = new NamedNode("http://dbpedia.org/datatype/usDollar")
 ```
 
