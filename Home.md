@@ -261,6 +261,9 @@ const data = lrs.tryEntity(app('person/5'))
 ```
 
 #### [LRS.getResourceProperty](https://fletcher91.github.io/link-lib/classes/linkedrenderstore.html#getResourceProperty)
+![Fetching no](https://img.shields.io/badge/fetching-no-red)
+![Updates no](https://img.shields.io/badge/updates-no-red)
+
 Retrieve a single value for a property of a subject from the store.
 
 ```javascript
@@ -268,6 +271,9 @@ const property = lrs.getResourceProperty(app('person/5'), schema.name)
 ```
 
 #### [LRS.getResourceProperties](https://fletcher91.github.io/link-lib/classes/linkedrenderstore.html#getResourceProperties)
+![Fetching no](https://img.shields.io/badge/fetching-no-red)
+![Updates no](https://img.shields.io/badge/updates-no-red)
+
 Retrieve all values for a property of a subject from the store.
 
 ```javascript
