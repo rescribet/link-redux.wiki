@@ -251,10 +251,27 @@ export default register(Comp)
 
 ### Store
 #### [LRS.tryEntity](https://fletcher91.github.io/link-lib/classes/linkedrenderstore.html#tryentity)
+![Fetching no](https://img.shields.io/badge/fetching-no-red)
+![Updates no](https://img.shields.io/badge/updates-no-red)
+
 Use `tryEntity` to retrieve actual data from the store. An empty array is returned when no data was found.
 
 ```javascript
 const data = lrs.tryEntity(app('person/5'))
+```
+
+#### [LRS.getResourceProperty](https://fletcher91.github.io/link-lib/classes/linkedrenderstore.html#getResourceProperty)
+Retrieve a single value for a property of a subject from the store.
+
+```javascript
+const property = lrs.getResourceProperty(app('person/5'), schema.name)
+```
+
+#### [LRS.getResourceProperties](https://fletcher91.github.io/link-lib/classes/linkedrenderstore.html#getResourceProperties)
+Retrieve all values for a property of a subject from the store.
+
+```javascript
+const [prop1, prop2, ...] = lrs.getResourceProperties(app('person/5'), schema.name)
 ```
 
 # Retrieving contextual information
