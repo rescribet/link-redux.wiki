@@ -92,6 +92,8 @@ Link and the `@ontologies/<ontology>` packages use a common factory ([what is a 
 Retrieve the store in your component;
 ### Hooks
 #### [useLRS](https://fletcher91.github.io/link-redux/globals.html#uselrs)
+![Updates auto](https://img.shields.io/badge/updates-auto-brightgreen)
+
 ```jsx
 const MyComponent = () => {
   const lrs = useLRS()
@@ -99,6 +101,8 @@ const MyComponent = () => {
 ```
 ### HOC
 #### [withLRS](https://fletcher91.github.io/link-redux/globals.html#withlrs)
+![Updates auto](https://img.shields.io/badge/updates-auto-brightgreen)
+
 ```jsx
 const MyComponent = (props) => {
   const lrs = props.lrs
@@ -109,6 +113,9 @@ const EnhancedComponent = withLRS(MyComponent)
 
 # Retrieving server data
 ### Declarative
+![Fetching auto](https://img.shields.io/badge/fetching-auto-brightgreen)
+![Updates auto](https://img.shields.io/badge/updates-auto-brightgreen)
+
 Mounting a `LinkedResourceContainer` will retrieve the resource passed as `subject` when it's not in the store yet.
 
 ```jsx
@@ -137,16 +144,78 @@ The simplest method to fetch data from a server is via `getEntity`, which return
 await lrs.getEntity(app.ns('person/5'))
 ```
 #### [LRS.queueEntity](https://fletcher91.github.io/link-lib/classes/linkedrenderstore.html#queueentity)
+![Fetching yes](https://img.shields.io/badge/fetching-yes-blue)
+![Updates na](https://img.shields.io/badge/updates-na-yellow)
+
 Use `queueEntity` to let the store know it should be fetched in the near future. It is considerably more performant than `getEntity` since it doesn't create a promise and allows the store to batch data requests more efficiently.
 ```javascript
 lrs.queueEnitity(app.ns('person/5'))
 ```
 # Querying local data
 ### Hooks
-Not available at the time of writing
+These are still in development, [check out the source](https://github.com/fletcher91/link-redux/tree/datafactory/src/hooks) for the most current information.
+#### [useLink]()
+![Fetching no](https://img.shields.io/badge/fetching-no-red)
+![Updates auto](https://img.shields.io/badge/updates-auto-brightgreen)
+
+Retrieve a map of properties from the current subject.
+
+```jsx
+const [ data ] = useLink({
+  name: schema.name,
+  bio: schema.desription,
+});
+console.log(data.name); // "Bob" 
+console.log(data.bio);  // "My description"
+```
+
+#### [useResourceLinks]()
+![Fetching no](https://img.shields.io/badge/fetching-no-red)
+![Updates auto](https://img.shields.io/badge/updates-auto-brightgreen)
+
+Retrieve a map of properties from the given subject.
+
+```jsx
+const subjects = [app.ns('person/5'), app.ns('person/6'), app.ns('person/7')]
+const propMap = {
+  name: schema.name,
+  comments: {
+    label: foaf.comments,
+    limit: 50,
+  },
+};
+// Optional
+const opts = {
+  returnType: 'value'
+}
+const [map1, map2, ...] = useResourceLinks(subjects, propMap)
+```
+
+#### [useProperty](https://github.com/fletcher91/link-redux/blob/datafactory/src/hooks/useProperty.ts)
+![Fetching no](https://img.shields.io/badge/fetching-no-red)
+![Updates auto](https://img.shields.io/badge/updates-auto-brightgreen)
+
+Retrieve the values of a property of the _current subject_
+
+```jsx
+const [value1, value2, ...] = useProperty(schema.name);
+```
+
+#### [useResourceProperty](https://github.com/fletcher91/link-redux/blob/datafactory/src/hooks/useResourceProperty.ts)
+![Fetching no](https://img.shields.io/badge/fetching-no-red)
+![Updates auto](https://img.shields.io/badge/updates-auto-brightgreen)
+
+Retrieve the values of a property of the given subject
+
+```jsx
+const [value1, value2, ...] = useResourceProperty(app.ns('person/5'), schema.name);
+```
 
 ### HOC
 #### [link](https://fletcher91.github.io/link-redux/globals.html#link)
+![Fetching no](https://img.shields.io/badge/fetching-no-red)
+![Updates auto](https://img.shields.io/badge/updates-auto-brightgreen)
+
 ```jsx
 const MyComponent = (props) => {
   return (
@@ -164,6 +233,8 @@ const EnhancedComponent = link({
 ```
 
 #### mapDataToProps
+![Fetching no](https://img.shields.io/badge/fetching-no-red)
+![Updates auto](https://img.shields.io/badge/updates-auto-brightgreen)
 
 If you pass your component to `register`, you can skip the `link` HOC and use the `mapDataToProps` static property, which does the call for you.
 
@@ -189,6 +260,9 @@ const data = lrs.tryEntity(app('person/5'))
 # Retrieving contextual information
 ### Hooks
 #### [useLinkRenderContext](https://fletcher91.github.io/link-redux/globals.html#uselinkrendercontext)
+![Fetching na](https://img.shields.io/badge/fetching-na-blue)
+![Updates auto](https://img.shields.io/badge/updates-auto-brightgreen)
+
 ```jsx
 const Comp () => {
     const { subject, topology } = useLinkRenderContext()
@@ -215,6 +289,9 @@ You can pass a view implementation as a child when you only need to fetch the re
 
 # Rendering properties
 ### Declarative
+![Fetching auto](https://img.shields.io/badge/fetching-auto-brightgreen)
+![Updates depends](https://img.shields.io/badge/updates-depends-yellow)
+
 Mounting the Property component will render the best fitting view if present.
 ```jsx
 <Property label={schema.name} />
