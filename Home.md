@@ -153,15 +153,15 @@ lrs.queueEnitity(app.ns('person/5'))
 ```
 # Querying local data
 ### Hooks
-These are still in development, [check out the source](https://github.com/fletcher91/link-redux/tree/datafactory/src/hooks) for the most current information.
-#### [useLink]()
+These are still in development, [check out the source](https://github.com/fletcher91/link-redux/tree/master/src/hooks) for the most current information.
+#### [useLink](https://github.com/fletcher91/link-redux/blob/master/src/hooks/useLink.ts)
 ![Fetching no](https://img.shields.io/badge/fetching-no-red)
 ![Updates auto](https://img.shields.io/badge/updates-auto-brightgreen)
 
 Retrieve a map of properties from the current subject.
 
 ```jsx
-const [ data ] = useLink({
+const data = useLink({
   name: schema.name,
   bio: schema.desription,
 });
@@ -169,7 +169,7 @@ console.log(data.name); // "Bob"
 console.log(data.bio);  // "My description"
 ```
 
-#### [useResourceLinks]()
+#### [useResourceLinks](https://github.com/fletcher91/link-redux/blob/master/src/hooks/useResourceLinks.ts)
 ![Fetching no](https://img.shields.io/badge/fetching-no-red)
 ![Updates auto](https://img.shields.io/badge/updates-auto-brightgreen)
 
@@ -191,7 +191,7 @@ const opts = {
 const [map1, map2, ...] = useResourceLinks(subjects, propMap, opts)
 ```
 
-#### [useProperty](https://github.com/fletcher91/link-redux/blob/datafactory/src/hooks/useProperty.ts)
+#### [useProperty](https://github.com/fletcher91/link-redux/blob/master/src/hooks/useProperty.ts)
 ![Fetching no](https://img.shields.io/badge/fetching-no-red)
 ![Updates auto](https://img.shields.io/badge/updates-auto-brightgreen)
 
@@ -201,7 +201,7 @@ Retrieve the values of a property of the _current subject_
 const [value1, value2, ...] = useProperty(schema.name);
 ```
 
-#### [useResourceProperty](https://github.com/fletcher91/link-redux/blob/datafactory/src/hooks/useResourceProperty.ts)
+#### [useResourceProperty](https://github.com/fletcher91/link-redux/blob/master/src/hooks/useResourceProperty.ts)
 ![Fetching no](https://img.shields.io/badge/fetching-no-red)
 ![Updates auto](https://img.shields.io/badge/updates-auto-brightgreen)
 
