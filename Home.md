@@ -287,10 +287,13 @@ const [prop1, prop2, ...] = lrs.getResourceProperties(app('person/5'), schema.na
 Resolve the values at the end of a property path, stops on dead ends.
 
 ```javascript
-const [prop1, prop2, ...] = lrs.dig(app('blog/5'), [schema.comments, schema.author, schema.name])
-// prop1 = "Alice"
-// prop2 = "Bob"
-// prop2 = "Charlie"
+const [prop1, prop2, ...] = lrs.dig(
+    app('blog/5'),
+    [schema.comments, schema.author, schema.name]
+)
+// prop1 = 'Alice'
+// prop2 = 'Bob'
+// prop2 = 'Charlie'
 ```
 
 #### [LRS.findSubject](https://fletcher91.github.io/link-lib/classes/linkedrenderstore.html#findsubject)
@@ -300,9 +303,13 @@ const [prop1, prop2, ...] = lrs.dig(app('blog/5'), [schema.comments, schema.auth
 Resolve the subjects which have a matching value at the end of a property path, stops on dead ends.
 
 ```javascript
-const [prop1, prop2, ...] = lrs.findSubject(app('blog/5'), [schema.comments, schema.author, schema.name], "Bob")
-// prop1 = "https://example.org/person/6"
-// prop2 = "https://example.org/person/436"
+const [prop1, prop2, ...] = lrs.findSubject(
+    app('blog/5'), 
+    [schema.comments, schema.author, schema.name], 
+    'Bob'
+)
+// prop1 = app('person/6')
+// prop2 = app('person/436')
 ```
 
 # Retrieving contextual information
