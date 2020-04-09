@@ -186,9 +186,9 @@ const propMap = {
 };
 // Optional
 const opts = {
-  returnType: 'value'
+  returnType: ReturnType.Value
 }
-const [map1, map2, ...] = useResourceLinks(subjects, propMap)
+const [map1, map2, ...] = useResourceLinks(subjects, propMap, opts)
 ```
 
 #### [useProperty](https://github.com/fletcher91/link-redux/blob/datafactory/src/hooks/useProperty.ts)
