@@ -427,6 +427,9 @@ DollarRenderer.type = rdfs.Literal
 
 // Let link know which data type it can render (leave blank to act as a default).
 DollarRenderer.property = rdf.namedNode("http://dbpedia.org/datatype/usDollar")
+
+// Optional, use this renderer only for certain topology.
+DollarRenderer.property = app.myTopology;
 ```
 
 # Actions, middleware and state changes
