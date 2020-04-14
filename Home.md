@@ -421,8 +421,10 @@ const DollarRenderer = ({ linkedProp }) => (
     ${Number(linkedProp.value).toFixed(2)}
   </span>
 ) // E.g. "2.5" => "$2.50"
+
 // Mark this view as a datatype renderer
 DollarRenderer.type = rdfs.Literal
+
 // Let link know which data type it can render (leave blank to act as a default).
 DollarRenderer.property = rdf.namedNode("http://dbpedia.org/datatype/usDollar")
 ```
