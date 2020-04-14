@@ -413,7 +413,7 @@ In addition, RDF allows you to define your own (semantic) datatypes. They are ge
 
 Datatypes can be seen as RDF resources without a predetermined IRI, but as an IRI for a value space and its value as a point within that space.
 
-Link supports rendering data types. When the `Property` component terminates at a value (no property renderer could be found), then it will look if a 'datatype renderer' exist for the current value.
+Link supports rendering data types. When the `Property` component terminates at a value (no property renderer could be found), then it will look if a 'datatype renderer' exist for the value's datatype.
 
 ```jsx
 const DollarRenderer = ({ linkedProp }) => (
