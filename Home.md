@@ -407,16 +407,23 @@ CommentsRenderer.renderOpts = {
 ```
 
 # Rendering data types
-Most programming languages have certain built-in datatypes (e.g. string, bool, char, byte, longlong, etc), RDF has some built-in types as well (many [from xsd](https://www.w3.org/2011/rdf-wg/wiki/XSD_Datatypes) such as string, boolean, or dateTime and from RDFS [langstring](https://www.w3.org/TR/rdf-schema/#ch_langstring)), but it isn't limited to those types. Datatypes are just RDF resources and make sense to use for most quantities (e.g. expressing money like dollars, distance like centimetre, or volume like gallons) but also for more complex types (e.g. markdown formatted strings, [DNA codon](https://en.wikipedia.org/wiki/Genetic_code)).
+RDF has some built-in primitive datatypes, including [most xsd types](https://www.w3.org/2011/rdf-wg/wiki/XSD_Datatypes) (e.g. xsd:string, xsd:boolean, xsd:dateTime) and the [langstring](https://www.w3.org/TR/rdf-schema/#ch_langstring) type from RDFS.
 
-When the `Property` component terminates at a value (no view could be found), then it defaults to rendering the plain value. This works fine for (lang)strings, but when a datatype needs more formatting to be valuable to the user, a renderer for a class of data types can be registered.
+In addition, RDF allows you to define your own (semantic) datatypes. They are generally used for quantitative values (e.g. expressing money like dollars, distance like centimetre, or volume like gallons) but also for more complex types (e.g. markdown formatted strings, [DNA codon](https://en.wikipedia.org/wiki/Genetic_code)).
+
+Datatypes can be seen as RDF resources without a predetermined IRI, but as an IRI for a value space and its value as a point within that space.
+
+Link supports rendering data types. When the `Property` component terminates at a value (no property renderer could be found), then it will look if a 'datatype renderer' exist for the current value.
+
 ```jsx
 const DollarRenderer = ({ linkedProp }) => (
   <span>
     ${Number(linkedProp.value).toFixed(2)}
   </span>
 ) // E.g. "2.5" => "$2.50"
+// Mark this view as a datatype renderer
 DollarRenderer.type = rdfs.Literal
+// Let link know which data type it can render (leave blank to act as a default).
 DollarRenderer.property = rdf.namedNode("http://dbpedia.org/datatype/usDollar")
 ```
 
