@@ -127,7 +127,7 @@ It's always possible to create a component which wraps an API;
 ```jsx
 const RestApiPerson = ({ id }) => (
   <LinkedResourceContainer 
-    subject={new NamedNode(`http://example.com/person/${id}`)} 
+    subject={rdf.namedNode(`http://example.com/person/${id}`)} 
   />
 )
 
@@ -415,7 +415,7 @@ const DollarRenderer = ({ linkedProp }) => (
   </span>
 ) // E.g. "2.5" => "$2.50"
 DollarRenderer.type = rdfs.Literal
-DollarRenderer.property = new NamedNode("http://dbpedia.org/datatype/usDollar")
+DollarRenderer.property = rdf.namedNode("http://dbpedia.org/datatype/usDollar")
 ```
 
 # Actions, middleware and state changes
