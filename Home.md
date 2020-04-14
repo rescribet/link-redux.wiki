@@ -48,6 +48,8 @@ Note: Link-redux has been through a lot of changes since its inception, the name
 # On this documentation
 We're still actively working on improving core design, so if a feature mentioned here isn't present on your machine, try checking out the @next version of the packages (`@ontologies/core`, `link-lib`, `link-redux`, etc).
 
+Whenever the `rdf` symbol is used, it'll refer to the [default export from `@ontologies/core`](https://github.com/ontola/ontologies#ontologiescore), which is a factory for creating RDF data. 
+
 # Preparations
 Use `createStore` to initialize a store to hold all data, and pass it to the `RenderStoreProvider` to provide your child components access;
 
@@ -426,7 +428,7 @@ TODO
 If an ontology is loaded like any other resource it can be rendered, but it will not have any effect on how the engines view determination. If you want to add that information you have to use [`addOntologySchematics` on the LinkedRenderStore](https://fletcher91.github.io/link-lib/classes/linkedrenderstore.html#addontologyschematics). The statements added with `addOntologySchematics` will also be added to the main data store so they can be used by the views.
 ```jsx
 lrs.addOntologySchematics([
-    new Statement(s, p, o,g )
+    rdf.quad(s, p, o,g )
  ])
 ```
 The primary reason why these are separate is to prevent changing application behaviour when just browsing resources, possibly breaking the application when a server sends bad data.
