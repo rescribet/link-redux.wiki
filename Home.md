@@ -1,6 +1,12 @@
 # Reference
 Welcome to the link(-redux) reference, this document should provide an overview of how to achieve most common tasks while developing your application.
 
+## Live projects
+* [Democratic engagement platform](https://demogemeente.nl) (Dutch content)
+* DBPedia page / SOLID pod browser]
+  * [Home](https://ontola-mash.herokuapp.com/) (Heroku server might take a minute to boot)
+  * [Example DBPedia page](https://ontola-mash.herokuapp.com/resource/page?iri=http%3A%2F%2Fdbpedia.org%2Fresource%2FJohan_Cruyff)
+
 ## Code examples
 * [Link SOLID boilerplate](https://github.com/ontola/link-solid-boilerplate)
 * [TODO application](http://github.com/fletcher91/link-redux-todo)
