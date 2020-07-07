@@ -118,17 +118,17 @@ const EnhancedComponent = withLRS(MyComponent)
 ![Fetching auto](https://img.shields.io/badge/fetching-auto-brightgreen)
 ![Updates auto](https://img.shields.io/badge/updates-auto-brightgreen)
 
-Mounting a `LinkedResourceContainer` will retrieve the resource passed as `subject` when it's not in the store yet.
+Mounting a `Resource` component will retrieve the resource passed as `subject` when it's not in the store yet.
 
 ```jsx
-<LinkedResourceContainer subject={app.ns('person/5')} />
+<Resource subject={app.ns('person/5')} />
 ```
 
 It's always possible to create a component which wraps an API;
 
 ```jsx
 const RestApiPerson = ({ id }) => (
-  <LinkedResourceContainer 
+  <Resource 
     subject={rdf.namedNode(`http://example.com/person/${id}`)} 
   />
 )
@@ -332,16 +332,16 @@ const Comp () => {
 
 # Rendering resources
 ### Declarative
-When mounting a `LinkedResourceContainer`, the resource will be fetched and if an accompanying view can be found that will be rendered.
+When mounting a `Resource` component, the resource will be fetched and if an accompanying view can be found that will be rendered.
 ```jsx
-<LinkedResourceContainer subject={resource} />
+<Resource subject={resource} />
 ```
 
 You can pass a view implementation as a child when you only need to fetch the resource.
 ```jsx
-<LinkedResourceContainer subject={resource}>
+<Resource subject={resource}>
   <Property label={schema.name} />
-</LinkedResourceContainer>
+</Resource>
 ```
 
 # Rendering properties
@@ -354,7 +354,7 @@ Mounting the Property component will render the best fitting view if present.
 <Property label={schema.name} />
 ```
 
-If the property is another resource and no view can be found, a `LinkedResourceContainer` will be mounted automatically rendering the containing resource. If it's a value (e.g. string, number, dollars, centimetres) and no view can be found the plain value will be displayed.
+If the property is another resource and no view can be found, a `Resource` component will be mounted automatically rendering the containing resource. If it's a value (e.g. string, number, dollars, centimetres) and no view can be found the plain value will be displayed.
 ```jsx
 <Property label={schema.name} /> // Will render e.g. "Bob's great adventure"
 <Property label={schema.author} /> // Will render the author mentioned in the property
